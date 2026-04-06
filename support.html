@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support - Cici Store</title>
+
+<style>
+
+/* GLOBAL */
+body{
+margin:0;
+font-family:-apple-system, BlinkMacSystemFont, sans-serif;
+background:#f5f5f7;
+color:#1d1d1f;
+}
+
+/* NAVBAR */
+nav{
+display:flex;
+justify-content:space-between;
+padding:15px 30px;
+background:white;
+position:sticky;
+top:0;
+box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+
+.menu a{
+margin-left:20px;
+text-decoration:none;
+color:#555;
+}
+
+.menu a:hover{
+color:black;
+}
+
+/* HERO */
+.hero{
+text-align:center;
+padding:80px 20px;
+}
+
+.hero h2{
+font-size:36px;
+margin:0;
+}
+
+.hero p{
+color:#666;
+margin-top:10px;
+}
+
+/* BOX CONTAINER */
+.container{
+display:flex;
+flex-wrap:wrap;
+gap:20px;
+padding:40px;
+}
+
+/* CARD */
+.card{
+flex:1;
+min-width:280px;
+background:white;
+padding:25px;
+border-radius:20px;
+box-shadow:0 5px 15px rgba(0,0,0,0.05);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.card h3{
+margin-top:0;
+}
+
+/* BUTTON */
+button{
+background:#ff69b4;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:20px;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+background:#ff1493;
+}
+
+/* HIGHLIGHT */
+.highlight{
+background:#fff0f6;
+border-left:5px solid #ff69b4;
+padding:15px;
+border-radius:10px;
+margin-top:15px;
+}
+
+/* FOOTER */
+footer{
+text-align:center;
+padding:30px;
+color:#666;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+.container{
+flex-direction:column;
+padding:20px;
+}
+button{
+width:100%;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+<h1>Cici Store</h1>
+<div class="menu">
+<a href="index.html">Home</a>
+<a href="store.html">Store</a>
+<a href="promo.html">Promo</a>
+<a href="support.html">Support</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<h2>Butuh Bantuan? Santai Aja 😄</h2>
+<p>Kami siap bantu kamu order, tanya produk, sampai konsultasi rumah</p>
+</section>
+
+<!-- CONTENT -->
+<div class="container">
+
+<!-- WHATSAPP -->
+<div class="card">
+<h3>💬 Chat Admin</h3>
+<p>Mau order atau tanya-tanya dulu? langsung aja chat admin, fast respon 🚀</p>
+
+<button onclick="waAdmin()">Chat Sekarang</button>
+</div>
+
+<!-- RUMAH -->
+<div class="card">
+<h3>🏠 Jual / Beli / Sewa Rumah</h3>
+<p>Khusus area Bandung & sekitarnya, bisa bantu cari rumah sesuai budget kamu</p>
+
+<div class="highlight">
+📍 Info jual beli sewa rumah di Bandung dan sekitarnya <br><br>
+📞 +62 822-1755-6999 (Viche Tanaka) <br><br>
+💬 Bisa nego kalo pake kode: <b>KATACICI</b>
+</div>
+
+<button onclick="waRumah()">Konsultasi Rumah</button>
+</div>
+
+<!-- BANTUAN -->
+<div class="card">
+<h3>❓ Bantuan Order</h3>
+<p>Masih bingung cara order? Tenang, tinggal isi format ini aja nanti dibantu admin 👇</p>
+
+<div class="highlight">
+Nama:<br>
+Produk:<br>
+Durasi / Detail:<br>
+</div>
+
+<button onclick="waBantuan()">Minta Bantuan</button>
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+<p>© 2026 Cici Store</p>
+</footer>
+
+<script>
+
+/* WA ADMIN */
+function waAdmin(){
+let text = "Halo kak 😊\nSaya mau tanya tentang produk di Cici Store";
+window.open("https://wa.me/6283148476222?text="+encodeURIComponent(text));
+}
+
+/* WA RUMAH */
+function waRumah(){
+let text = "Halo kak 😊\nSaya tertarik info rumah (Bandung & sekitarnya)\nKode: KATACICI";
+window.open("https://wa.me/6282217556999?text="+encodeURIComponent(text));
+}
+
+/* WA BANTUAN */
+function waBantuan(){
+let text = "Halo kak 😊\nSaya butuh bantuan order\n\nNama:\nProduk:\nDurasi:";
+window.open("https://wa.me/6283148476222?text="+encodeURIComponent(text));
+}
+
+</script>
+
+</body>
+</html>

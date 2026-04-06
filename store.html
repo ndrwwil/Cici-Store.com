@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Store - Cici Store</title>
+
+<style>
+
+/* GLOBAL */
+body{
+margin:0;
+font-family:-apple-system, BlinkMacSystemFont, sans-serif;
+background:#f5f5f7;
+}
+
+/* NAVBAR */
+nav{
+display:flex;
+justify-content:space-between;
+padding:15px 30px;
+background:white;
+position:sticky;
+top:0;
+box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+
+.menu a{
+margin-left:20px;
+text-decoration:none;
+color:#555;
+}
+
+.menu a:hover{
+color:black;
+}
+
+/* SEARCH */
+.search{
+padding:20px;
+text-align:center;
+}
+
+.search input{
+width:60%;
+padding:12px;
+border-radius:20px;
+border:none;
+outline:none;
+box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* FILTER (PINK) */
+.filter{
+text-align:center;
+margin-bottom:20px;
+}
+
+.filter button{
+margin:5px;
+padding:10px 20px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+background:#ff69b4;
+color:white;
+font-weight:500;
+transition:0.2s;
+}
+
+.filter button:hover{
+background:#ff1493;
+}
+
+.filter button.active{
+background:#ff1493;
+}
+
+/* GRID */
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+padding:30px;
+}
+
+/* CARD */
+.card{
+background:white;
+border-radius:20px;
+padding:20px;
+text-align:center;
+transition:0.3s;
+box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.card img{
+width:80px;
+height:60px;
+object-fit:contain;
+margin-bottom:10px;
+}
+
+/* BADGE */
+.badge{
+background:red;
+color:white;
+padding:4px 8px;
+font-size:12px;
+border-radius:10px;
+display:inline-block;
+margin-bottom:10px;
+}
+
+/* BUTTON */
+button{
+background:black;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:20px;
+cursor:pointer;
+}
+
+button:hover{
+opacity:0.85;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+.search input{
+width:90%;
+}
+button{
+width:100%;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+<h1>Cici Store</h1>
+<div class="menu">
+<a href="index.html">Home</a>
+<a href="store.html">Store</a>
+<a href="promo.html">Promo</a>
+<a href="support.html">Support</a>
+</div>
+</nav>
+
+<!-- SEARCH -->
+<div class="search">
+<input type="text" id="searchInput" placeholder="Cari produk...">
+</div>
+
+<!-- FILTER -->
+<div class="filter">
+<button onclick="filterProduct(event,'all')" class="active">Semua</button>
+<button onclick="filterProduct(event,'app')">Aplikasi</button>
+<button onclick="filterProduct(event,'case')">Case HP</button>
+<button onclick="filterProduct(event,'rumah')">Rumah</button>
+</div>
+
+<!-- PRODUK -->
+<div class="container">
+
+<div class="card app">
+<div class="badge">Best Seller</div>
+<img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg">
+<h3>Netflix</h3>
+<button onclick="orderApp('Netflix')">Order</button>
+</div>
+
+<div class="card app">
+<img src="https://upload.wikimedia.org/wikipedia/commons/8/84/Spotify_icon.svg">
+<h3>Spotify</h3>
+<button onclick="orderApp('Spotify')">Order</button>
+</div>
+
+<div class="card app">
+<img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg">
+<h3>YouTube</h3>
+<button onclick="orderApp('YouTube')">Order</button>
+</div>
+
+<div class="card app">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEVvsHtm2-WOrnjXwFqRj0DnC3Gx13HLmP-A&s">
+<h3>Canva</h3>
+<button onclick="orderApp('Canva')">Order</button>
+</div>
+
+<div class="card app">
+<img src="https://upload.wikimedia.org/wikipedia/commons/1/17/HBO_Max_Logo.svg">
+<h3>HBO Max</h3>
+<button onclick="orderApp('HBO Max')">Order</button>
+</div>
+
+<div class="card app">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Viu_logo.svg/3840px-Viu_logo.svg.png">
+<h3>Viu</h3>
+<button onclick="orderApp('Viu')">Order</button>
+</div>
+
+<div class="card app">
+<img src="https://upload.wikimedia.org/wikipedia/commons/0/0d/Logo_Vidio.png">
+<h3>Vidio</h3>
+<button onclick="orderApp('Vidio')">Order</button>
+</div>
+
+<div class="card app">
+<img src="https://temanakun.com/wp-content/uploads/2024/11/Capcut-Pro.jpg">
+<h3>CapCut</h3>
+<button onclick="orderApp('CapCut')">Order</button>
+</div>
+
+<div class="card app">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTd1bGQObBcH5_zL0MxTQWVGGDT_XLoD-vDIQ&s">
+<h3>WeTV</h3>
+<button onclick="orderApp('WeTV')">Order</button>
+</div>
+
+<div class="card case">
+<h3>Case iPhone</h3>
+<button onclick="order()">Order</button>
+</div>
+
+<div class="card case">
+<h3>Case Android</h3>
+<button onclick="order()">Order</button>
+</div>
+
+<div class="card rumah">
+<h3>Rumah Minimalis</h3>
+<button onclick="support()">Konsultasi</button>
+</div>
+
+<div class="card rumah">
+<h3>Rumah Modern</h3>
+<button onclick="support()">Konsultasi</button>
+</div>
+
+</div>
+
+<script>
+
+/* SEARCH */
+document.getElementById("searchInput").addEventListener("keyup", function(){
+let filter = this.value.toLowerCase();
+let cards = document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+let text = card.innerText.toLowerCase();
+card.style.display = text.includes(filter) ? "" : "none";
+});
+});
+
+/* FILTER */
+function filterProduct(e, type){
+let cards = document.querySelectorAll(".card");
+let buttons = document.querySelectorAll(".filter button");
+
+buttons.forEach(btn=>btn.classList.remove("active"));
+e.target.classList.add("active");
+
+cards.forEach(card=>{
+card.style.display = (type === "all" || card.classList.contains(type)) ? "" : "none";
+});
+}
+
+/* ORDER PREMIUM */
+function orderApp(app){
+let text = "Halo kak 😊\n\nSaya ingin order " + app + "\n\nNama:\nDurasi:";
+window.open("https://wa.me/6283148476222?text="+encodeURIComponent(text));
+}
+
+/* ORDER */
+function order(){
+window.open("https://wa.me/6283148476222");
+}
+
+/* SUPPORT */
+function support(){
+window.open("https://wa.me/6283148476222?text=Halo kak, saya mau tanya rumah");
+}
+
+</script>
+
+</body>
+</html>
